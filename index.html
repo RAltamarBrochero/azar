@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Números Únicos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+    h1 {
+      color: #333;
+    }
+    pre {
+      background: #fff;
+      padding: 15px;
+      border: 1px solid #ccc;
+      max-height: 500px;
+      overflow-y: scroll;
+    }
+  </style>
+</head>
+<body>
+  <h1>📄 Lista de Números Únicos</h1>
+  <pre id="contenido">Cargando números...</pre>
+
+  <script>
+    fetch('numeros_unicos.txt')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('contenido').textContent = data;
+      })
+      .catch(error => {
+        document.getElementById('contenido').textContent = 'Error al cargar los números.';
+        console.error(error);
+      });
+  </script>
+</body>
+</html>
+
